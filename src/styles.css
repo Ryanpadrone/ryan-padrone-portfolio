@@ -1,0 +1,373 @@
+:root{
+  font-family: Inter, system-ui, sans-serif;
+  color:#f5f7fa;
+  background:#090b0f;
+  font-synthesis:none;
+  --bg:#090b0f;
+  --border:#252c37;
+  --text:#f5f7fa;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 82% 3%, rgba(91,115,161,.16), transparent 25rem),
+    radial-gradient(circle at 15% 36%, rgba(52,67,95,.08), transparent 25rem),
+    var(--bg);
+  color:var(--text);
+}
+a{color:inherit;text-decoration:none}
+
+.nav{
+  position:sticky;top:0;z-index:20;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1120px;margin:auto;padding:0 28px;
+  background:rgba(9,11,15,.72);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.035);
+}
+.brand{
+  width:39px;height:39px;border:1px solid #343c49;border-radius:11px;
+  display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;
+  transition:.22s ease;
+}
+.brand:hover{transform:translateY(-2px);border-color:#657184;background:#141923}
+.navlinks{display:flex;gap:28px;color:#aab2c0;font-size:14px}
+.navlinks a{transition:color .2s ease}
+.navlinks a:hover{color:white}
+
+.section{max-width:1120px;margin:auto;padding:110px 28px}
+.hero{padding-top:140px}
+.eyebrow,.kicker,.sectionLabel,.projectMeta{
+  font-size:11px;letter-spacing:.16em;font-weight:700;color:#8c97a8;
+}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}
+h1{
+  font-size:clamp(58px,9vw,108px);line-height:.95;letter-spacing:-.055em;
+  max-width:900px;margin-top:18px;
+}
+.lede{
+  max-width:790px;font-size:21px;line-height:1.65;color:#b9c0cb;margin:32px 0;
+}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap}
+.button{
+  min-height:46px;padding:0 17px;border-radius:10px;
+  display:inline-flex;gap:8px;align-items:center;justify-content:center;
+  font-size:14px;font-weight:600;border:1px solid #2d3440;transition:.2s ease;
+}
+.primary{background:#f2f4f7;color:#090b0f;border-color:#f2f4f7}
+.primary:hover{background:white;transform:translateY(-2px)}
+.ghost:hover{background:#141820;border-color:#46505f;transform:translateY(-2px)}
+
+.heroStats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #232833;border-bottom:1px solid #232833;margin-top:90px;
+}
+.heroStats div{padding:24px 0;position:relative}
+.heroStats div:not(:last-child):after{
+  content:"";position:absolute;right:30px;top:25%;width:1px;height:50%;background:#232833;
+}
+.heroStats span{display:block;font-size:12px;color:#7f8998;margin-bottom:8px}
+.heroStats strong{font-size:14px}
+
+.sectionHead{display:flex;gap:18px;align-items:flex-start;margin-bottom:36px}
+.sectionHead>span{font:600 12px "Space Grotesk";color:#5e6979;margin-top:8px}
+.sectionHead h2{font-size:40px;letter-spacing:-.035em;margin-top:7px}
+
+.workGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card,.projectCard{
+  border:1px solid var(--border);border-radius:18px;
+  background:linear-gradient(180deg,rgba(20,24,31,.88),rgba(13,16,21,.92));
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card:hover,.projectCard:hover{
+  transform:translateY(-5px);border-color:#3d4757;box-shadow:0 22px 60px rgba(0,0,0,.22);
+}
+.card{padding:32px}
+.cardTop{display:flex;justify-content:space-between;align-items:center;color:#8e99a9}
+.iconBox{
+  width:46px;height:46px;display:grid;place-items:center;
+  border:1px solid #303846;border-radius:12px;background:#10151c;color:#b6c0ce;
+}
+.card h3{font-size:29px;margin-top:42px;letter-spacing:-.025em}
+.org{margin-top:7px;color:#8c96a5;font-weight:600}
+.card p{color:#b4bcc7;line-height:1.7;margin-top:22px}
+.card ul{padding-left:20px;color:#9ca6b4;line-height:1.7}
+.card li::marker,.caseStudySection li::marker{color:#647186}
+
+.awardBadge{
+  display:flex;align-items:center;gap:11px;
+  margin-top:20px;padding:12px 14px;border:1px solid #374151;
+  border-radius:11px;background:rgba(255,255,255,.025);
+}
+.awardIcon{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid #3d4756;border-radius:9px;color:#d4dbe4;
+}
+.awardBadge strong{display:block;font-size:13px}
+.awardBadge span{display:block;color:#7f8998;font-size:11px;margin-top:3px}
+
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tags span{
+  font-size:12px;padding:7px 9px;border:1px solid #303744;border-radius:8px;
+  color:#aeb7c4;background:rgba(255,255,255,.015);
+}
+
+.projectsSection{padding-top:70px}
+.projectGrid{display:grid;grid-template-columns:repeat(3, 1fr);gap:18px;align-items:stretch}
+.projectCard{
+  min-height:430px;overflow:hidden;cursor:pointer;outline:none;
+  display:flex;flex-direction:column;
+}
+.projectCard:focus-visible{
+  border-color:#708098;box-shadow:0 0 0 3px rgba(112,128,152,.15);
+}
+.projectFeatured{
+  grid-row:auto;
+  min-height:0;
+}
+.projectImageWrap{
+  position:relative;
+  height:210px;
+  overflow:hidden;
+  border-bottom:1px solid #252c37;
+  background:#0c1016;
+}
+.projectImage{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  padding:0;
+  filter:brightness(.88);
+  transition:transform .3s ease,filter .3s ease;
+}
+
+/* Frame each project's image based on its content */
+.projectCard:first-child .projectImage{
+  object-fit:cover;
+  object-position:center 58%;
+}
+
+.projectCard:nth-child(2) .projectImage{
+  object-fit:cover;
+  object-position:center;
+}
+
+.projectCard:nth-child(3) .projectImage{
+  object-fit:contain;
+  padding:10px;
+  background:#11161e;
+}
+.projectImageShade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,13,18,.22),transparent 50%);
+  pointer-events:none;
+}
+.projectCard:hover .projectImage{transform:scale(1.02);filter:brightness(1)}
+.projectBody{padding:30px;display:flex;flex-direction:column;flex:1}
+.projectHeader{display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}
+.projectNumber{font:600 12px "Space Grotesk";color:#556071}
+.projectMeta{margin-bottom:12px}
+.projectCard h3{font-size:30px;letter-spacing:-.03em}
+.projectDescription{color:#b4bcc7;line-height:1.75;margin:18px 0 0;max-width:650px}
+.projectDivider{height:1px;background:#222a35;margin:28px 0 22px}
+.projectPreview{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  color:#d5dbe4;font-size:13px;font-weight:600;margin-top:4px;
+}
+.projectPreview svg{transition:transform .2s ease}
+.projectCard:hover .projectPreview svg{transform:translate(3px,-3px)}
+.projectTags{margin-top:auto;padding-top:28px}
+
+.projectLinks{
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;
+}
+.projectLinks a{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 11px;border:1px solid #35404d;border-radius:9px;
+  color:#d3dae4;font-size:12px;font-weight:600;background:#111720;
+  transition:.2s ease;
+}
+.projectLinks a:hover{border-color:#566477;background:#161d27}
+.projectLinksCompact{margin-top:18px}
+
+.skillsPanel{
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:55px;
+  border-top:1px solid #252b35;border-bottom:1px solid #252b35;padding:38px 0;
+}
+.skillsIntro{display:flex;gap:16px;color:#b4bcc7;line-height:1.65}
+.skillsIntro svg{min-width:30px}
+.skillsIntro h3{font-size:21px;margin-bottom:8px}
+.skillsIntro p{margin:0;color:#9ca7b5}
+.skillRow{
+  display:grid;grid-template-columns:130px 1fr;padding:15px 0;
+  border-bottom:1px solid #20252d;font-size:14px;
+}
+.skillRow:last-child{border:0}
+.skillRow span{color:#9da7b5}
+
+.contact p{
+  max-width:680px;color:#b4bcc7;line-height:1.7;font-size:18px;margin-bottom:28px;
+}
+footer{
+  max-width:1120px;margin:auto;padding:28px;border-top:1px solid #232833;
+  color:#697382;font-size:12px;display:flex;justify-content:space-between;
+}
+
+.caseStudyBackdrop{
+  position:fixed;inset:0;z-index:100;background:rgba(3,5,8,.82);
+  backdrop-filter:blur(12px);display:flex;justify-content:center;align-items:flex-start;
+  overflow-y:auto;padding:42px 22px;animation:fadeIn .18s ease-out;
+}
+.caseStudy{
+  width:min(940px,100%);border:1px solid #303846;border-radius:22px;
+  background:radial-gradient(circle at 90% 0%,rgba(83,104,142,.13),transparent 28rem),#0d1117;
+  box-shadow:0 40px 120px rgba(0,0,0,.55);overflow:hidden;animation:caseIn .24s ease-out;
+}
+.caseStudyTopbar{
+  position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;
+  padding:18px 24px;background:rgba(13,17,23,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid #232a34;
+}
+.caseStudyBack,.caseStudyClose{
+  border:0;color:#aeb8c6;background:transparent;font:600 13px Inter,sans-serif;cursor:pointer;
+}
+.caseStudyBack{display:inline-flex;align-items:center;gap:8px}
+.caseStudyBack:hover,.caseStudyClose:hover{color:white}
+.caseStudyClose{
+  width:38px;height:38px;display:grid;place-items:center;border:1px solid #303846;border-radius:10px;
+}
+.caseStudyImage{
+  height:340px;background:#0b0f14;border-bottom:1px solid #252c36;
+}
+.caseStudyImage img{width:100%;height:100%;object-fit:cover;display:block}
+.caseStudyHero{padding:52px 64px 48px;border-bottom:1px solid #252c36}
+.caseStudyIcon{
+  width:58px;height:58px;display:grid;place-items:center;border:1px solid #34404e;
+  border-radius:15px;background:#111720;color:#c2ccd8;margin-bottom:30px;
+}
+.caseStudyHero h2{
+  font-size:clamp(38px,6vw,64px);line-height:1;letter-spacing:-.045em;margin:12px 0 22px;
+}
+.caseStudyHero>p{max-width:720px;color:#aeb7c4;font-size:18px;line-height:1.72}
+.caseStudyContent{padding:10px 64px 62px}
+.caseStudySection{
+  display:grid;grid-template-columns:210px 1fr;gap:38px;
+  padding:42px 0;border-bottom:1px solid #222933;
+}
+.caseStudySection:last-child{border-bottom:0}
+.caseStudyLabel{
+  color:#697688;font-size:11px;font-weight:700;letter-spacing:.14em;padding-top:5px;
+}
+.caseStudySection p,.caseStudySection ul{color:#adb7c4;line-height:1.8;margin:0}
+.caseStudySection ul{padding-left:20px}
+.caseStudySection li+li{margin-top:10px}
+.caseStudyLearned p{font-size:17px;color:#c0c8d3}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes caseIn{
+  from{opacity:0;transform:translateY(18px) scale(.99)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@media(max-width:900px){
+  .projectGrid{grid-template-columns:1fr}
+  .projectFeatured{grid-row:auto;min-height:0}
+  .projectCard{min-height:0}
+  .projectFeatured .projectImageWrap{height:250px}
+}
+@media(max-width:760px){
+  .navlinks{display:none}
+  .section{padding:78px 20px}
+  .hero{padding-top:95px}
+  .lede{font-size:18px}
+  .heroStats{grid-template-columns:1fr}
+  .heroStats div{border-bottom:1px solid #232833}
+  .heroStats div:after{display:none}
+  .workGrid,.skillsPanel{grid-template-columns:1fr}
+  .skillRow{grid-template-columns:1fr;gap:7px}
+  .sectionHead h2{font-size:34px}
+  footer{padding:24px 20px}
+}
+@media(max-width:700px){
+  .caseStudyBackdrop{padding:0}
+  .caseStudy{min-height:100vh;border-radius:0;border-left:0;border-right:0}
+  .caseStudyImage{height:230px}
+  .caseStudyHero{padding:42px 22px 36px}
+  .caseStudyContent{padding:0 22px 40px}
+  .caseStudySection{grid-template-columns:1fr;gap:16px;padding:32px 0}
+  .caseStudyTopbar{padding:14px 18px}
+}
+@media(max-width:480px){
+  h1{font-size:58px}
+  .card,.projectBody{padding:24px}
+  .card h3,.projectCard h3{font-size:26px}
+  .projectHeader{margin-bottom:30px}
+}
+.projectImageWrap{
+  cursor:zoom-in;
+}
+
+.imageLightbox{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  background:rgba(3,5,8,.92);
+  backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+  cursor:zoom-out;
+}
+
+.imageLightboxContent{
+  max-width:1200px;
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  cursor:default;
+}
+
+.imageLightboxContent img{
+  max-width:100%;
+  max-height:82vh;
+  object-fit:contain;
+  border-radius:12px;
+  border:1px solid #303846;
+}
+
+.imageLightboxCaption{
+  color:#aeb7c4;
+  font-size:13px;
+}
+
+.imageLightboxClose{
+  position:absolute;
+  top:24px;
+  right:24px;
+
+  width:42px;
+  height:42px;
+
+  display:grid;
+  place-items:center;
+
+  border:1px solid #3a4452;
+  border-radius:10px;
+
+  background:#111720;
+  color:#d7dee8;
+
+  cursor:pointer;
+}
+
+.imageLightboxClose:hover{
+  background:#18202b;
+  color:white;
+}
